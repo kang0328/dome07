@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>在线组队工具</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="app">
+  <h1>🎯 在线组队</h1>
+
+  <div id="create-view">
+    <div class="card">
+      <h2>创建分组活动</h2>
+      <p class="subtitle">输入活动名称，生成分享链接邀请伙伴加入</p>
+      <input type="text" id="event-name" placeholder="例如：团建活动、聚会分组...">
+      <button id="create-btn">创建活动</button>
+    </div>
+  </div>
+
+  <div id="join-view" style="display:none">
+    <div class="card">
+      <h2 id="event-title"></h2>
+      <p class="subtitle">填写你的名字加入分组</p>
+      <input type="text" id="participant-name" placeholder="输入你的名字">
+      <button id="join-btn">加入</button>
+      <div id="joined-status" style="display:none">
+        <div class="success">✅ 你已加入！</div>
+      </div>
+    </div>
+
+    <div class="card" id="participants-card">
+      <h3>已加入的伙伴</h3>
+      <div id="participants-list"></div>
+    </div>
+
+    <div class="card" id="group-setup-card">
+      <h3>分组设置</h3>
+      <div class="group-setup">
+        <label>分成几队：</label>
+        <input type="number" id="group-count" min="2" value="4" style="width:80px">
+        <button id="group-btn">开始分组</button>
+      </div>
+    </div>
+
+    <div class="card" id="results-card" style="display:none">
+      <h3>分组结果</h3>
+      <div id="group-results"></div>
+      <button id="regroup-btn" class="secondary">🔄 重新分组</button>
+    </div>
+
+    <div class="card" id="share-card">
+      <h3>分享链接</h3>
+      <p class="subtitle">复制链接发给伙伴，打开即可加入</p>
+      <div class="share-link">
+        <input type="text" id="share-url" readonly>
+        <button id="copy-btn">复制</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
